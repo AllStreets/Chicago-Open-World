@@ -29,7 +29,7 @@ export default function PlacePopup() {
         const right = x + GAP + W < vw - 8
         const left = right ? x + GAP : x - GAP - W
         const top = Math.min(vh - h - 8, Math.max(8, y - h * 0.55))
-        el.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`
+        el.style.transform = `translate(${Math.round(Math.min(vw - W - 8, left))}px, ${Math.round(top)}px)`
         el.dataset.side = right ? 'right' : 'left'
         el.style.opacity = s.visible ? '1' : '0.35'
       }

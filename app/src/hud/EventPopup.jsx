@@ -32,7 +32,7 @@ export default function EventPopup() {
         const right = x + GAP + W < vw - 8
         const left = Math.max(8, right ? x + GAP : x - GAP - W)
         const top = Math.min(vh - h - 8, Math.max(8, yy - h * 0.4))
-        el.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`
+        el.style.transform = `translate(${Math.round(Math.min(vw - W - 8, left))}px, ${Math.round(top)}px)`
         el.style.opacity = s.visible ? '1' : '0.4'
         if (m) { m.style.transform = `translate(${Math.round(x)}px, ${Math.round(yy)}px)`; m.style.opacity = s.visible ? '1' : '0' }
       }

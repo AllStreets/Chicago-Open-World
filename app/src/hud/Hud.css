@@ -97,10 +97,10 @@
 .sources-note { margin: 0; font: 500 11.5px var(--font-ui); color: var(--text-faint); }
 .toast { position: absolute; top: 168px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; animation: hud-rise 0.3s ease both; }
 /* V7: one left column for the side panels; scrolls when full, lets clicks through between cards */
-.hud-root > .hud-left-stack { position: absolute; top: 148px; left: 16px; bottom: 64px; width: 300px; display: flex; flex-direction: column; gap: 10px;
+.hud-root > .hud-left-stack { position: absolute; top: calc(var(--wm-h, 130px) + 32px); left: 16px; bottom: 65px; width: 300px; display: flex; flex-direction: column; gap: 16px;
   overflow-y: auto; pointer-events: none; scrollbar-width: thin; }
 .hud-left-stack > * { pointer-events: auto; position: static !important; inset: auto !important; transform: none !important; width: 100% !important; max-width: 100%; max-height: none !important; flex-shrink: 0; }
-.hud-root[data-compact="true"] .hud-left-stack { top: 196px; bottom: 16px; } /* the wordmark wraps taller when compact */
+.hud-root[data-compact="true"] .hud-left-stack { bottom: 16px; } /* top follows the wordmark's measured height (--wm-h) */
 .perf-chip { position: absolute; top: 96px; right: 16px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; }
 .tl-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 2px 2px 0; }
 .tl-chip { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25); cursor: pointer; padding: 0; opacity: 0.3; }

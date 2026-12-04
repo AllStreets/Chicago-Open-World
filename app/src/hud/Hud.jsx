@@ -42,6 +42,14 @@ export default function Hud() {
     window.addEventListener('resize', on)
     return () => window.removeEventListener('resize', on)
   }, [])
+  // the left column starts one gap under the wordmark, however tall it wraps
+  useEffect(() => {
+    const wm = document.querySelector('.hud-wordmark'), root = document.querySelector('.hud-root')
+    if (!wm || !root || typeof ResizeObserver === 'undefined') return undefined
+    const ro = new ResizeObserver(() => root.style.setProperty('--wm-h', `${wm.offsetHeight}px`))
+    ro.observe(wm)
+    return () => ro.disconnect()
+  }, [])
   // The whole HUD shrinks together (designed at 1280×800) so nothing is ever cut off.
   const scale = hudScale(size[0], size[1])
   return (
