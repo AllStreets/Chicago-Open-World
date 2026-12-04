@@ -20,7 +20,8 @@ describe('/api/events', () => {
     const rows = [row({ id: 'b2', name: 'Balloon', venue: 'The Fields Studios', date: '2026-12-04T18:15:00Z' }), row({ id: 'b1', name: 'Balloon', venue: 'The Fields Studios', date: '2026-12-04T18:00:00Z' }), row()]
     const r = await buildEvents({ fetchImpl: json(rows), nowMs: NOW })
     expect(r.status).toBe(200)
-    expect(r.headers['Cache-Control']).toMatch(/s-maxage=900/)
+    expect(r.headers['Vercel-CDN-Cache-Control']).toMatch(/s-maxage=900/)
+    expect(r.headers['Cache-Control']).toMatch(/max-age=0/)
     expect(r.body.events.map((e) => e.id)).toEqual(['a', 'b1'])
     expect(r.body.events[1].dates).toEqual(['2026-12-04T18:00:00.000Z', '2026-12-04T18:15:00.000Z'])
   })

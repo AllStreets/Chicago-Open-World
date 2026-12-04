@@ -15,7 +15,7 @@ function apiDev(route, file, build) {
           if (!cached || Date.now() > cached.until) {
             const mod = await server.ssrLoadModule(file)
             const r = await mod[build]()
-            const maxAge = Number(/s-maxage=(\d+)/.exec(r.headers['Cache-Control'] ?? '')?.[1] ?? 0)
+            const maxAge = Number(/s-maxage=(\d+)/.exec(r.headers['Vercel-CDN-Cache-Control'] ?? r.headers['Cache-Control'] ?? '')?.[1] ?? 0)
             cached = { until: Date.now() + maxAge * 1000, status: r.status, headers: r.headers, body: JSON.stringify(r.body) }
           }
           res.statusCode = cached.status

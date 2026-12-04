@@ -40,7 +40,7 @@ export async function loadLiveEvents({ fetchImpl = globalThis.fetch, force = fal
   if (st.status !== 'live') st.set({ status: 'loading' })
   inflight = (async () => {
     try {
-      const r = await fetchImpl('/api/events', { headers: { accept: 'application/json' } })
+      const r = await fetchImpl('/api/events', { cache: 'no-cache', headers: { accept: 'application/json' } })
       const j = r?.ok ? await r.json() : null
       const events = Array.isArray(j?.events) ? j.events : null
       if (!events?.length) throw new Error('no events')

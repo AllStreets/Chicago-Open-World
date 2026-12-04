@@ -7,7 +7,9 @@
 import { findVenue } from '../../shared/eventVenues.js'
 
 export const EVENTS_SOURCE = process.env.CHI_EVENTS_URL || 'https://chi-nine-zeta.vercel.app/api/events?size=200'
-export const CACHE = { ok: 'public, s-maxage=900, stale-while-revalidate=3600', fail: 'no-store' }
+// the CDN keeps an answer 15 min (Vercel-CDN-Cache-Control); browsers must always ask again (a bare `public` let
+// some browsers hold an old list indefinitely)
+export const CACHE = { ok: 'public, max-age=0, must-revalidate', cdn: 'public, s-maxage=900, stale-while-revalidate=3600', fail: 'no-store' }
 const TYPES = new Set(['music', 'sports', 'arts', 'comedy', 'family', 'film', 'festival', 'other'])
 const JSON_TYPE = 'application/json; charset=utf-8'
 
@@ -55,7 +57,7 @@ export async function buildEvents({ fetchImpl = globalThis.fetch, nowMs = Date.n
   if (!events.length) return fail('no live events') // CHI served its fallback list: say so rather than show it
   return {
     status: 200,
-    headers: { 'Content-Type': JSON_TYPE, 'Cache-Control': CACHE.ok },
+    headers: { 'Content-Type': JSON_TYPE, 'Cache-Control': CACHE.ok, 'Vercel-CDN-Cache-Control': CACHE.cdn },
     body: { version: 1, generatedAt: new Date(nowMs).toISOString(), source: 'ticketmaster-via-chi-atlas', events },
   }
 }
