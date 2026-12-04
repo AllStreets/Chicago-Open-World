@@ -23,6 +23,7 @@ export function sourceLines(state, now = Date.now()) {
       : schedule?.origin === 'proxy' ? `ESPN schedule and scores through our cached schedule service, updated ${ago(Date.parse(schedule.generatedAt), now)}`
         : schedule?.origin === 'simulated' ? 'a simulated calendar of typical home dates' : 'the ESPN season schedule built with the map'],
     ['Places', live('places') ? 'live, merged with the map' : 'built into the map from OpenStreetMap'],
+    ['Events', live('events') ? `live from Ticketmaster through CHI ATLAS, updated ${ago(feedAt.events, now)}` : 'live from Ticketmaster through CHI ATLAS when you open the Visit lens'],
   ]
 }
 

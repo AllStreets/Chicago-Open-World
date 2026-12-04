@@ -1,4 +1,4 @@
-// app/src/hud/panels/VisitPanel.jsx — the VISIT lens (P4 · I-4.2): the guided tours as cards, the place filters, and the
+// app/src/hud/panels/VisitPanel.jsx — the VISIT lens (P4 · I-4.2): the guided tours as cards, Chicago's live events, the place filters, and the
 // curated landmarks in today's map by category. (Landmarks outside the map stay in data/landmarks.js for when the
 // world grows; the panel lists only what you can fly to.)
 import { RiPlayFill, RiArrowRightSLine } from 'react-icons/ri'
@@ -8,6 +8,7 @@ import { POI_CAT_IDS } from '../../data/poiCategories.js'
 import { TOURS, startTour } from '../../lib/tourPoses.js'
 import { beaconSpots, openLandmark } from '../../world/Beacons.jsx'
 import PoiFilters from './PoiFilters.jsx'
+import EventsSection from './EventsSection.jsx'
 
 const CATS = ['icon', 'architecture', 'culture', 'nature', 'hidden']
 const CAT_LABEL = { icon: 'Icons', architecture: 'Architecture', culture: 'Culture', nature: 'Nature', hidden: 'Hidden gems' }
@@ -30,6 +31,7 @@ export default function VisitPanel() {
           </button>
         ))}
       </section>
+      <EventsSection />
       <section className="vp-sec">
         <div className="vp-head">
           <h3 className="hud-label">Places</h3>

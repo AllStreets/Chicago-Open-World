@@ -25,6 +25,8 @@ import LensRail from './LensRail.jsx'
 import ContextPanel from './ContextPanel.jsx'
 import BuildingTooltip from './BuildingTooltip.jsx'
 import PlacePopup from './PlacePopup.jsx'
+import EventPopup from './EventPopup.jsx'
+import CinemaMode from './CinemaMode.jsx'
 import TourBar from './TourBar.jsx'
 import RidePanel from './RidePanel.jsx'
 import RideBar from './RideBar.jsx'
@@ -67,11 +69,13 @@ export default function Hud() {
       <SoundToast />
       <BuildingTooltip />
       <PlacePopup />
+      <EventPopup />
       <TourBar />
       <RidePanel />
       <RideBar />
       <CommandPalette />
       <HelpOverlay />
+      <CinemaMode />
       <LoadingScreen />
     </div>
   )

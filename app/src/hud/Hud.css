@@ -170,3 +170,9 @@
 @media (prefers-reduced-motion: reduce) { .first-flight { animation: none; } }
 /* portrait phones: the dock and the minimap own the bottom right, so the card sits in the open sky instead */
 @media (max-aspect-ratio: 3/4) { .first-flight { top: 19%; bottom: auto; } }
+/* ORBIT = cinema (user, 2026-12-03): the HUD and the map's labels fade out while the camera circles; they rise back in
+   on the first key or click (the entrance animation replays when this one is removed) */
+body.cinema .hud-root > :not(.cinema-hint):not(.hud-loading), body.cinema .world-labels { animation: cinema-out 0.7s ease forwards !important; pointer-events: none !important; }
+@keyframes cinema-out { to { opacity: 0; visibility: hidden; } }
+.cinema-hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: rgba(7, 12, 22, 0.6); color: var(--text-muted); font: 500 11px var(--font-ui); letter-spacing: 0.08em; white-space: nowrap; pointer-events: none; animation: cinema-hint 4.2s ease forwards; }
+@keyframes cinema-hint { 0% { opacity: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; } }

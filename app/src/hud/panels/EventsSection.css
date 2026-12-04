@@ -1,0 +1,46 @@
+/* app/src/hud/panels/EventsSection.css — the Visit lens's live events: search, category chips, day groups, rows */
+.ev-toggle { appearance: none; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; }
+.ev-chev { color: var(--text-faint); font-size: 14px; transition: transform 0.15s, color 0.15s; }
+[aria-expanded="false"] > .ev-chev { transform: rotate(-90deg); }
+.ev-toggle:hover .ev-chev, .ev-day-head:hover .ev-chev { color: var(--text); }
+.ev-live { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px 1px 6px; border-radius: 999px; border: 1px solid rgba(var(--green-rgb), 0.35); color: var(--green); font: 600 8.5px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.ev-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); animation: ev-blink 2s ease-in-out infinite; }
+@keyframes ev-blink { 50% { opacity: 0.35; } }
+
+.ev-search { display: flex; align-items: center; gap: 7px; padding: 0 8px 0 10px; height: 30px; border: 1px solid var(--border); border-radius: var(--r-sm); background: rgba(9, 14, 26, 0.5); color: var(--text-faint); transition: border-color 0.15s; }
+.ev-search:focus-within { border-color: rgba(var(--accent-rgb), 0.5); color: var(--accent); }
+.ev-search input { flex: 1; min-width: 0; border: 0; outline: none; background: none; color: var(--text); font: 400 12px var(--font-ui); }
+.ev-search input::placeholder { color: var(--text-faint); }
+.ev-search input::-webkit-search-cancel-button { display: none; }
+.ev-clear { appearance: none; display: grid; place-items: center; border: 0; background: none; color: var(--text-faint); cursor: pointer; padding: 2px; font-size: 14px; }
+.ev-clear:hover { color: var(--text); }
+
+.ev-types { display: flex; flex-wrap: wrap; gap: 4px; }
+.ev-type { appearance: none; display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); background: rgba(9, 14, 26, 0.45); color: var(--text-muted); font: 600 9px var(--font-ui); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s; }
+.ev-type[style]::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cat); }
+.ev-type span { font: 500 9px var(--font-mono); color: var(--text-faint); letter-spacing: 0; }
+.ev-type:hover { color: var(--text); border-color: var(--border-strong); }
+.ev-type.on { color: var(--text); border-color: color-mix(in srgb, var(--cat, var(--accent)) 70%, transparent); background: color-mix(in srgb, var(--cat, var(--accent)) 16%, rgba(9, 14, 26, 0.8)); }
+
+.ev-day { display: flex; flex-direction: column; }
+.ev-day-head { appearance: none; display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 6px 2px 4px; cursor: pointer; color: inherit; }
+.ev-day-head .hud-label { font-size: 9px; }
+.ev-day-head .ev-chev { margin-left: auto; }
+.ev-list { display: flex; flex-direction: column; gap: 2px; }
+.ev-row { appearance: none; display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 6px 8px 6px 6px; border: 0; border-left: 2px solid transparent; border-radius: 0 8px 8px 0; background: none; color: var(--text); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.ev-row:hover, .ev-row:focus-visible, .ev-row.on { background: color-mix(in srgb, var(--cat) 10%, transparent); border-left-color: var(--cat); outline: none; }
+.ev-date { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 34px; height: 36px; border-radius: 8px; background: color-mix(in srgb, var(--cat) 14%, rgba(9, 14, 26, 0.7)); border: 1px solid color-mix(in srgb, var(--cat) 40%, transparent); line-height: 1; }
+.ev-date b { font: 600 7.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cat); }
+.ev-date i { font: 600 15px var(--font-ui); font-style: normal; color: var(--text); margin-top: 3px; }
+.ev-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ev-name { font: 500 12px/1.3 var(--font-ui); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ev-meta { font: 500 9.5px var(--font-mono); color: var(--text-faint); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-meta em { font-style: normal; color: var(--cat); }
+.ev-go { flex: none; color: var(--text-faint); font-size: 13px; opacity: 0.5; transition: opacity 0.15s, color 0.15s; }
+.ev-row:hover .ev-go, .ev-row.on .ev-go { opacity: 1; color: var(--cat); }
+.ev-more { align-self: flex-start; margin: 2px 0 0 6px; }
+.ev-note { margin: 0; color: var(--text-muted); font: 400 12px var(--font-ui); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ev-note .vp-link { display: inline-flex; align-items: center; gap: 4px; }
+.ev-skel { display: flex; flex-direction: column; gap: 6px; }
+.ev-skel span { height: 40px; border-radius: 8px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)); background-size: 200% 100%; animation: ev-shimmer 1.3s linear infinite; }
+@keyframes ev-shimmer { to { background-position: -200% 0; } }

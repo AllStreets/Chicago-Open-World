@@ -27,6 +27,20 @@ describe('Hud', () => {
     fireEvent.keyDown(window, { code: 'KeyO' })
     expect(useStore.getState().cameraMode).toBe('ORBIT')
   })
+  it('orbit hides the HUD until the next key or click, which does nothing else', async () => {
+    const { act } = await import('@testing-library/react')
+    render(<Hud />)
+    act(() => useStore.getState().setCameraMode('ORBIT'))
+    expect(document.body).toHaveClass('cinema')
+    expect(screen.getByText(/any key or click/)).toHaveClass('cinema-hint')
+    fireEvent.keyDown(window, { code: 'Digit5', key: '5' }) // would pick NIGHT if it reached the HUD
+    expect(useStore.getState().cameraMode).toBe('FLY')
+    expect(useStore.getState().timePreset).not.toBe('NIGHT')
+    expect(document.body).not.toHaveClass('cinema')
+    act(() => useStore.getState().setCameraMode('ORBIT'))
+    fireEvent.pointerDown(window)
+    expect(useStore.getState().cameraMode).toBe('FLY')
+  })
   it('loading screen shows progress, then an error chip instead of hanging', () => {
     useStore.getState().setLoadTotal(4)
     useStore.getState().markLoaded('t1')

@@ -98,6 +98,13 @@ export function pinScreen(poi) {
   const r = view.el.getBoundingClientRect()
   return { sx: r.left + ((pv.x + 1) / 2) * r.width, sy: r.top + ((1 - pv.y) / 2) * r.height - PIN_PX * 1.2 * BADGE_UP, visible: pv.z > -1 && pv.z < 1 && Math.abs(pv.x) < 1 && Math.abs(pv.y) < 1 }
 }
+// any world point on screen (client px), for cards anchored to a spot that isn't a pin (live events)
+export function worldScreen(x, y, z) {
+  if (!view.camera || !view.el) return null
+  pv.set(x, y, z).project(view.camera)
+  const r = view.el.getBoundingClientRect()
+  return { sx: r.left + ((pv.x + 1) / 2) * r.width, sy: r.top + ((1 - pv.y) / 2) * r.height, visible: pv.z > -1 && pv.z < 1 && Math.abs(pv.x) < 1 && Math.abs(pv.y) < 1 }
+}
 export function pickPin(clientX, clientY, maxPx = PIN_PX * 0.5) {
   let best = null, bd = maxPx
   for (const s of shown) { const d = Math.hypot(s.sx - clientX, s.sy - PIN_PX * 1.2 * BADGE_UP - clientY); if (d < bd) { bd = d; best = s.poi } } // aim at the badge above the tip
@@ -105,7 +112,7 @@ export function pickPin(clientX, clientY, maxPx = PIN_PX * 0.5) {
 }
 
 export default function PoiPins({ max: maxProp } = {}) {
-  const on = useStore((s) => s.lens === 'VISIT' || s.placesOn)
+  const on = useStore((s) => (s.lens === 'VISIT' || s.placesOn) && s.cameraMode !== 'ORBIT') // orbit = just the city
   const visiting = useStore((s) => s.lens === 'VISIT')
   useEffect(() => { if (visiting) loadLivePlaces() }, [visiting]) // CHI's live places, once per session
   const cats = useStore((s) => s.poiCats), quality = useStore((s) => s.quality)

@@ -31,7 +31,7 @@ export function openLandmark(spot) {
 }
 
 export default function Beacons() {
-  const on = useStore((s) => s.lens === 'VISIT'), manifest = useStore((s) => s.manifest)
+  const on = useStore((s) => s.lens === 'VISIT' && s.cameraMode !== 'ORBIT'), manifest = useStore((s) => s.manifest)
   const spots = useMemo(() => (manifest ? beaconSpots(manifest) : []), [manifest])
   const mesh = useMemo(() => {
     const g = new THREE.PlaneGeometry(2.2, HEIGHT, 1, 8).translate(0, HEIGHT / 2, 0)

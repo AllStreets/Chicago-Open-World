@@ -103,7 +103,7 @@ export const useStore = create((set) => ({
   // live data (P5): the CHI probe, each feed's honest status and when it last answered; the chip's sources popover
   apiStatus: 'unknown',
   setApiStatus: (apiStatus) => set({ apiStatus }),
-  feeds: { cta: 'SIMULATED', alerts: 'SIMULATED', weather: 'SIMULATED', sports: 'SIMULATED', places: 'SIMULATED' },
+  feeds: { cta: 'SIMULATED', alerts: 'SIMULATED', weather: 'SIMULATED', sports: 'SIMULATED', places: 'SIMULATED', events: 'SIMULATED' },
   feedAt: {},
   setFeed: (name, status) => set((s) => (s.feeds[name] === status && status !== 'LIVE' ? {} : { feeds: { ...s.feeds, [name]: status }, ...(status === 'LIVE' ? { feedAt: { ...s.feedAt, [name]: Date.now() } } : {}) })),
   sourcesOpen: false,
