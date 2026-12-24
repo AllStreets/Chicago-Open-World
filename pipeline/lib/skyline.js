@@ -33,6 +33,13 @@ export function parseTallestWikitext(text) {
 
 const inBox = ({ lat, lon }, { s, w, n, e }) => lat >= s && lat <= n && lon >= w && lon <= e
 
+const NEAR_M = 15
+const distToRing = ([px, pz], ring) => Math.min(...ring.map(([ax, az], i) => {
+  const [bx, bz] = ring[(i + 1) % ring.length], dx = bx - ax, dz = bz - az
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1)))
+  return Math.hypot(px - ax - t * dx, pz - az - t * dz)
+}))
+
 // Architectural height: body pieces (antenna-sized pieces ignored) plus any crown (spire) meshes.
 export function architecturalTop(b) {
   const minArea = 0.03 * (b.area ?? 0)
@@ -47,7 +54,8 @@ export function validateSkyline(buildings, skyline, bbox) {
     const p = project(e.lon, e.lat)
     let via = 'contains'
     let b = buildings.find((x) => x.polygons.some((q) => pointInRing(p, q.outer)))
-    if (!b) { via = 'near'; b = buildings.find((x) => Math.hypot(x.centroid[0] - p[0], x.centroid[1] - p[1]) < 60) }
+    // a listed point may sit just off its footprint; any further out and a neighbour would stand in for a lost tower
+    if (!b) { via = 'near'; b = buildings.find((x) => x.polygons.some((q) => distToRing(p, q.outer) <= NEAR_M)) }
     if (!b) { missing.push(e.name); continue }
     const got = architecturalTop(b)
     matches.push({ name: e.name, via, building: b, expected: e.heightM, got })
