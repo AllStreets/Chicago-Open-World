@@ -3,6 +3,7 @@
 // and nothing taller than the sightline stands between the camera and its landmark). Skipped without a built world.
 import { describe, it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
 const APP = new URL('../../app/', import.meta.url)
@@ -22,7 +23,7 @@ describe('the Lincoln Park tour (B-9)', () => {
   })
   it.skipIf(!ready)('every stop is a shipped landmark, framed from within 300 m, and its pose clears the roofs', async () => {
     const m = JSON.parse(readFileSync(new URL('manifest.json', WORLD), 'utf8')), hf = m.heightfield
-    const { data } = await sharp(new URL(hf.file, WORLD).pathname).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+    const { data } = await sharp(fileURLToPath(new URL(hf.file, WORLD))).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
     const roof = (x, z) => { let mx = 0; const fx = (x - hf.minX) / hf.cell - 0.5, fz = (z - hf.minZ) / hf.cell - 0.5; for (let j = Math.floor(fz); j <= Math.floor(fz) + 1; j++) for (let i = Math.floor(fx); i <= Math.floor(fx) + 1; i++) { const k = (j * hf.width + i) * 4; mx = Math.max(mx, (data[k] << 8) | data[k + 1]) } return mx * hf.scale }
     for (const s of t.stops) {
       const lm = m.landmarks.find((l) => l.key === s.landmark)

@@ -94,10 +94,16 @@ describe('the River Theater and the stairs: up to Upper Wacker', () => {
     }
   })
   it('every built part is at or above the water and at or below the street (bar the parapet, its balusters and pylons (A41), and the railing)', () => {
-    for (const m of rw.meshes) for (let i = 1; i < m.mesh.positions.length; i += 3) {
-      expect(m.mesh.positions[i]).toBeGreaterThanOrEqual(L.RIVER_Y - 0.5)
-      if (!['wacker-parapet', 'wacker-balusters', 'wacker-pylons', 'wacker-pylon-lamp', 'railing'].includes(m.part)) expect(m.mesh.positions[i]).toBeLessThanOrEqual(0.01)
+    // collected, then asserted once: an expect() per vertex is slow enough to hit the test timeout on a busy machine
+    const tall = ['wacker-parapet', 'wacker-balusters', 'wacker-pylons', 'wacker-pylon-lamp', 'railing'], bad = []
+    for (const m of rw.meshes) {
+      const top = tall.includes(m.part) ? Infinity : 0.01
+      for (let i = 1; i < m.mesh.positions.length; i += 3) {
+        const y = m.mesh.positions[i]
+        if (!(y >= L.RIVER_Y - 0.5 && y <= top)) bad.push(`${m.part}: ${y}`) // negated so NaN fails too
+      }
     }
+    expect(bad).toEqual([])
   })
 })
 
